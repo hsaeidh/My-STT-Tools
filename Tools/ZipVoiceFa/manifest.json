@@ -1,0 +1,66 @@
+{
+  "upstream_commit": "62dcb2cffa087a40c3b240bde38ca5b4229b591b",
+  "upstream_source": "https://api.github.com/repos/FAIM-TTS/ZipVoiceFa/tarball/62dcb2cffa087a40c3b240bde38ca5b4229b591b",
+  "files": [
+    {
+      "path": "weights/best-valid-loss.pt",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/mrdeepdoctor/newsinglespk/ZipVoiceFa%2Fexp%2Fzipvoice_finetune%2Fbest-valid-loss.pt?datasetVersionNumber=7",
+      "bytes": 981839576,
+      "sha256": "dc70de2a1435a9392297e3774e23cfa76da8560d950d8376490b79e49354071d"
+    },
+    {
+      "path": "weights/model.json",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/mrdeepdoctor/newsinglespk/ZipVoiceFa%2Fexp%2Fzipvoice_finetune%2Fmodel.json?datasetVersionNumber=7",
+      "bytes": 697,
+      "sha256": "6aa1712ffa270a6f01885bdb51b2f466cf758e9489f62146faeb4113fc27dfaf"
+    },
+    {
+      "path": "weights/tokens.txt",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/mrdeepdoctor/newsinglespk/ZipVoiceFa%2Fexp%2Fzipvoice_finetune%2Ftokens.txt?datasetVersionNumber=7",
+      "bytes": 187,
+      "sha256": "2cc0dc65340c171f2d718fa7284ad1213f695406090e50f851bf28716d62257c"
+    },
+    {
+      "path": "vocos/config.yaml",
+      "url": "https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/config.yaml",
+      "bytes": 461,
+      "sha256": "da9033922f969a47f0c160010226919e59f27761fd5066f3828d46de6650b0fc"
+    },
+    {
+      "path": "vocos/pytorch_model.bin",
+      "url": "https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin",
+      "bytes": 54365991,
+      "sha256": "97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a"
+    },
+    {
+      "path": "g2p/model/onnx/g2p_encoder.onnx",
+      "url": "https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx/resolve/c9ab49b418c551b003b8711fad9545f9518b9607/g2p_encoder.onnx",
+      "bytes": 13429334,
+      "sha256": "00881d15876c54c8e49e2ed95579468dfc2387fd43060a93de7209087edbe2bd"
+    },
+    {
+      "path": "g2p/model/onnx/g2p_decoder.onnx",
+      "url": "https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx/resolve/c9ab49b418c551b003b8711fad9545f9518b9607/g2p_decoder.onnx",
+      "bytes": 436473,
+      "sha256": "fa80894dbe8fbc353356af8c589bb0a12181a56404540eadbcd2a462917a0e69"
+    },
+    {
+      "path": "g2p/model/onnx/g2p_decoder.onnx.data",
+      "url": "https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx/resolve/c9ab49b418c551b003b8711fad9545f9518b9607/g2p_decoder.onnx.data",
+      "bytes": 20462336,
+      "sha256": "d0162d6d54eddc1b7f879d97797e131507e5f53568a74bbc38be9f51ab6f95d7"
+    },
+    {
+      "path": "g2p/model/onnx/normalize_fa.py",
+      "url": "https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx/resolve/c9ab49b418c551b003b8711fad9545f9518b9607/normalize_fa.py",
+      "bytes": 14437,
+      "sha256": "9cd06ea71dff9666edb521bd01481cab7a7d78aa345303c99b1b1d4b557391a5"
+    },
+    {
+      "path": "g2p/scripts/g2p_onnx.py",
+      "url": "https://raw.githubusercontent.com/nimaone/persian_tts/2dddd4d82acfcdb4ab86d059e24128b1f0933e77/scripts/g2p_onnx.py",
+      "bytes": 9211,
+      "sha256": "4ab1fd6591469c9fc4e5053344e9e5125765f0dbed820fdb6e0b35c41d3ebbfb"
+    }
+  ]
+}
