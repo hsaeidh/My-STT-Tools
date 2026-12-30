@@ -1,9 +1,0 @@
-.runtime/
-.venv/
-outputs/
-__pycache__/
-*.wav
-*.pt
-*.bin
-*.onnx
-*.onnx.data
