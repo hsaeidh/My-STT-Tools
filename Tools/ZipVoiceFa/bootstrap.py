@@ -12,9 +12,12 @@ def fetch(url,p):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--verify-only',action='store_true')
+    parser.add_argument('--checkpoint',choices=['best-valid-loss.pt','epoch-6.pt'],default='best-valid-loss.pt')
     parser.add_argument('--runtime',type=pathlib.Path,default=ROOT/'.runtime')
     args=parser.parse_args();d=args.runtime.resolve();m=json.loads((ROOT/'manifest.json').read_text())
     for item in m['files']:
+        name=pathlib.Path(item['path']).name
+        if name.endswith('.pt') and name!=args.checkpoint:continue
         p=d/item['path']
         if not (p.is_file() and p.stat().st_size==item['bytes'] and sha(p)==item['sha256']):
             if args.verify_only:raise RuntimeError('Missing or mismatched '+str(p))

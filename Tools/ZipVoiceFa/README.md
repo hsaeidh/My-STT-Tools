@@ -33,3 +33,6 @@ Checkpoint آموزش واقعی از `best-valid-loss.pt`، epoch 1، batch 123
 - وزن فارسی [Kaggle newsinglespk نسخه 7](https://www.kaggle.com/datasets/mrdeepdoctor/newsinglespk): License = Unknown. پیش از هر استفاده، شرایط مالک و حقوق داده را بررسی کنید؛ وزن‌ها در این ریپازیتوری بازنشر نشده‌اند.
 - G2P [Nimaone/pocket-tts-farsi-v2-onnx](https://huggingface.co/Nimaone/pocket-tts-farsi-v2-onnx/tree/c9ab49b418c551b003b8711fad9545f9518b9607) و [سورس](https://github.com/nimaone/persian_tts/tree/2dddd4d82acfcdb4ab86d059e24128b1f0933e77)، [Vocos](https://huggingface.co/charactr/vocos-mel-24khz/tree/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21) جداگانه از مراجع اصلی دریافت می‌شوند.
 - فایل‌های داده، مدل، صوت و محیط اجرا در .gitignore قرار دارند.
+
+## وزن اختیاری Epoch 6
+هر checkpoint مستقل است. اگر می‌خواهید آخرین epoch موجود را آزمایش کنید، نیازی به دانلود پنج وزن قبلی نیست؛ ابتدا bootstrap را با `--checkpoint epoch-6.pt` و سپس infer_fa را با همان آرگومان اجرا کنید. فایل Epoch 6 (981839832 bytes) از همان Kaggle v7 با SHA256 ثبت شده است. برتری شنیداری آن پیش از آزمون مشخص نیست.

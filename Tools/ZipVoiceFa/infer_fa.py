@@ -1,11 +1,12 @@
 """Native ZipVoiceFa (100-bin Mel + Vocos), CPU, strict weights-only load."""
-import argparse,hashlib,json,pathlib,re,sys,time
+import argparse,hashlib,json,pathlib,re,sys,time,random
 import numpy as np,torch,torchaudio
 from scipy.io import wavfile
 ROOT=pathlib.Path(__file__).resolve().parent
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--runtime',type=pathlib.Path,default=ROOT/'.runtime')
+    ap.add_argument('--checkpoint',choices=['best-valid-loss.pt','epoch-6.pt'],default='best-valid-loss.pt')
     ap.add_argument('--text',required=True)
     ap.add_argument('--prompt-text',required=True,help='Exact transcript of an authorized reference')
     ap.add_argument('--prompt-wav',type=pathlib.Path,required=True)
@@ -43,12 +44,12 @@ def main():
         bad=set(raw)-set(vocab)
         if bad or not raw.strip():raise ValueError(f'Unsupported/empty phonemes: {bad!r}')
         return raw,[vocab[c] for c in raw]
-    start=time.perf_counter();ck=d/'weights/best-valid-loss.pt'
+    start=time.perf_counter();ck=d/'weights'/a.checkpoint
     # Never use upstream's weights_only=False loader: the checkpoint contains training metadata.
-    expected=json.loads((ROOT/'manifest.json').read_text())['files'][0]['sha256']
+    expected=next(x['sha256'] for x in json.loads((ROOT/'manifest.json').read_text())['files'] if x['path']=='weights/'+a.checkpoint)
     with ck.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise RuntimeError('Unverified checkpoint')
-    if set(torch.serialization.get_unsafe_globals_in_checkpoint(ck))!={'pathlib.PosixPath'}:raise RuntimeError('Unexpected pickle global')
+    if not set(torch.serialization.get_unsafe_globals_in_checkpoint(ck)).issubset({'pathlib.PosixPath'}):raise RuntimeError('Unexpected pickle global')
     # PosixPath is a metadata-only class, allow PurePosixPath on Windows.
     safe=(pathlib.PurePosixPath,'pathlib.PosixPath') if sys.platform=='win32' else pathlib.PosixPath
     with torch.serialization.safe_globals([safe]):
@@ -71,7 +72,7 @@ def main():
     pl=torch.tensor([f.shape[1]])
     raw,ids=encode(a.text,a.phones);pr,pids=encode(a.prompt_text,a.prompt_phones)
     if len(ids)>350:raise ValueError('Limit to one short sentence per request')
-    torch.manual_seed(a.seed);t1=time.perf_counter()
+    torch.manual_seed(a.seed);random.seed(a.seed);t1=time.perf_counter()
     with torch.inference_mode():
         pred,*_=model.sample(tokens=[ids],prompt_tokens=[pids],prompt_features=f,prompt_features_lens=pl,speed=a.speed,t_shift=.5,duration='predict',num_step=a.steps,guidance_scale=1.)
         t2=time.perf_counter()

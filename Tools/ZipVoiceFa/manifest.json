@@ -61,6 +61,13 @@
       "url": "https://raw.githubusercontent.com/nimaone/persian_tts/2dddd4d82acfcdb4ab86d059e24128b1f0933e77/scripts/g2p_onnx.py",
       "bytes": 9211,
       "sha256": "4ab1fd6591469c9fc4e5053344e9e5125765f0dbed820fdb6e0b35c41d3ebbfb"
+    },
+    {
+      "path": "weights/epoch-6.pt",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/mrdeepdoctor/newsinglespk/ZipVoiceFa%2Fexp%2Fzipvoice_finetune%2Fepoch-6.pt?datasetVersionNumber=7",
+      "bytes": 981839832,
+      "sha256": "27f83d138c9a1505073a1fbc5384d7824a2935a641d093d37994e4032e5c3194",
+      "optional_checkpoint": true
     }
   ]
 }
